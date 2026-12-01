@@ -87,7 +87,7 @@ As bibliotecas de leitura são empacotadas localmente durante a compilação; n�
 
 ## Motor de análise
 
-GG AI Engine 0.1.1, incorporado localmente a partir do commit `dbd655854921fe2f248cf27d0f4afebe96fdfe72`. Licença Apache 2.0 preservada em engine/LICENSE. Sem inferência generativa. O usuário revisa os cinco critérios de gestão de acessos antes de sugerir cobertura; indícios não comprovam conformidade. Os demais tipos de política continuam manuais.
+GG AI Engine 0.2.0, incorporado localmente a partir do commit `7adae16e030f1c94f007f15d3f98809a3e3078ba`. Licença Apache 2.0 preservada em engine/LICENSE. Sem inferência generativa. O motor sugere uma categoria entre 15 categorias e aplica os critérios correspondentes após confirmação humana. O catálogo possui 33 critérios experimentais. A cobertura sugerida depende da revisão humana e indícios não comprovam conformidade.
 
 ## 🔒 Segurança e privacidade
 
@@ -131,7 +131,7 @@ GitHub Settings → Pages → Source → GitHub Actions. Execute o workflow Publ
 - [x] Dashboard e motor de pontuação
 - [x] Inventário, lacunas e plano de ação
 - [x] Avaliação manual e leitura TXT
-- [x] Integração experimental do GG AI Engine 0.1.1 (cinco critérios de gestão de acessos)
+- [x] Integração experimental do GG AI Engine 0.2.0 (33 critérios em 15 categorias, classificação preliminar e confirmação humana)
 - [x] Extração experimental de PDF e DOCX (sem OCR)
 - [ ] Mapeamento granular de requisitos
 - [ ] Aplicativo desktop com Tauri e SQLite

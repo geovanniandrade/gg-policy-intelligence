@@ -1,1 +1,1 @@
-GG AI Engine, geovanniandrade/gg-ai-engine, commit dbd655854921fe2f248cf27d0f4afebe96fdfe72. Código incorporado sem alterações; licença Apache 2.0 em LICENSE. https://github.com/geovanniandrade/gg-ai-engine
+GG AI Engine, geovanniandrade/gg-ai-engine, commit 7adae16e030f1c94f007f15d3f98809a3e3078ba. Código incorporado sem alterações; licença Apache 2.0 em LICENSE. https://github.com/geovanniandrade/gg-ai-engine
