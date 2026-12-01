@@ -26,7 +26,7 @@ A plataforma inicia com o ambiente real vazio. Ative **Apresentar dados fictíci
 |---|---|
 | Dashboard executivo | Indicadores, nota geral e projeções de 3, 6 e 12 meses |
 | Políticas | Cadastro de políticas, 15 categorias de referência e avaliação individual |
-| Análise documental | Leitura local de TXT e registro manual de evidências |
+| Análise documental | Triagem automática local de TXT pelo GG AI Engine, evidências e revisão humana |
 | Lacunas | Identificação de documentos inexistentes |
 | Plano de ação | Sugestões de adequação e revisão |
 | Frameworks | Referências de segurança e proteção de dados |
@@ -83,6 +83,10 @@ Abra [http://localhost:8000](http://localhost:8000). Também é possível baixar
 
 Não há dependências externas de execução. O instalador desktop ainda não está disponível.
 
+## Motor de análise
+
+GG AI Engine 0.1.1, incorporado localmente a partir do commit `dbd655854921fe2f248cf27d0f4afebe96fdfe72`. Licença Apache 2.0 preservada em engine/LICENSE. Sem inferência generativa. O usuário revisa os cinco critérios de gestão de acessos antes de sugerir cobertura; indícios não comprovam conformidade. Os demais tipos de política continuam manuais.
+
 ## 🔒 Segurança e privacidade
 
 - Processamento de documentos TXT no navegador, sem envio a serviços de análise.
@@ -125,6 +129,7 @@ GitHub Settings → Pages → Deploy from a branch → main → / (root).
 - [x] Dashboard e motor de pontuação
 - [x] Inventário, lacunas e plano de ação
 - [x] Avaliação manual e leitura TXT
+- [x] Integração experimental do GG AI Engine 0.1.1 (cinco critérios de gestão de acessos)
 - [ ] Extração de PDF e DOCX
 - [ ] Mapeamento granular de requisitos
 - [ ] Aplicativo desktop com Tauri e SQLite
