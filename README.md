@@ -18,14 +18,14 @@ Avalie políticas de segurança, identifique lacunas e acompanhe a maturidade do
 
 O **GG Policy Intelligence** é uma plataforma open source voltada à avaliação de maturidade documental de segurança da informação. Seu objetivo é apoiar profissionais de GRC, infraestrutura e cibersegurança na identificação de lacunas, priorização de revisões e organização de políticas.
 
-A versão inicial utiliza dados fictícios, avaliações manuais e regras de pontuação transparentes.
+A plataforma inicia com o ambiente real vazio. Ative **Apresentar dados fictícios** no cabeçalho para explorar a demonstração. Os dois modos mantêm avaliações e regras em armazenamentos independentes. Avaliações são manuais e as regras são transparentes. Dados da versão anterior permanecem na chave localStorage original, sem importação automática, pois podem misturar exemplos e avaliações reais.
 
 ## 📊 Funcionalidades
 
 | Módulo | Recursos |
 |---|---|
 | Dashboard executivo | Indicadores, nota geral e projeções de 3, 6 e 12 meses |
-| Políticas | Catálogo de 15 categorias e avaliação individual |
+| Políticas | Cadastro de políticas, 15 categorias de referência e avaliação individual |
 | Análise documental | Leitura local de TXT e registro manual de evidências |
 | Lacunas | Identificação de documentos inexistentes |
 | Plano de ação | Sugestões de adequação e revisão |
