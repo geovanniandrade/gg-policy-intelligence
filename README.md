@@ -1,35 +1,148 @@
-# 🛡 GG Policy Intelligence
+<div align="center">
 
-Plataforma de governança e avaliação de maturidade documental de segurança da informação.
+# 🛡️ GG Policy Intelligence
 
-[DEMO (após ativação do Pages)](https://geovanniandrade.github.io/gg-policy-intelligence/) · [REPO](https://github.com/geovanniandrade/gg-policy-intelligence)
+**Governança, Riscos e Compliance | Segurança da Informação**
 
-## V1.0 — MVP
-Painel, inventário de 15 categorias demonstrativas, edição manual, projeção temporal, lacunas, plano de ação, regras ajustáveis, leitura local de TXT e exportação JSON. Dados iniciais fictícios. O catálogo é uma referência, não uma obrigação universal.
+Avalie políticas de segurança, identifique lacunas e acompanhe a maturidade documental em uma única plataforma.
 
-## Executar localmente
-Clone ou baixe o ZIP do repositório. Com Python 3 instalado, execute na pasta do projeto:
+[![DEMO](https://img.shields.io/badge/DEMO-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://geovanniandrade.github.io/gg-policy-intelligence/) [![REPO](https://img.shields.io/badge/REPO-18181B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/geovanniandrade/gg-policy-intelligence)
 
-```sh
+![Versão](https://img.shields.io/badge/Versão-1.0-2563EB?style=flat-square) ![Licença](https://img.shields.io/badge/Licença-MIT-2563EB?style=flat-square) ![Idioma](https://img.shields.io/badge/Idioma-PT--BR-2563EB?style=flat-square)
+
+</div>
+
+---
+
+## 🎯 Sobre o projeto
+
+O **GG Policy Intelligence** é uma plataforma open source voltada à avaliação de maturidade documental de segurança da informação. Seu objetivo é apoiar profissionais de GRC, infraestrutura e cibersegurança na identificação de lacunas, priorização de revisões e organização de políticas.
+
+A versão inicial utiliza dados fictícios, avaliações manuais e regras de pontuação transparentes.
+
+## 📊 Funcionalidades
+
+| Módulo | Recursos |
+|---|---|
+| Dashboard executivo | Indicadores, nota geral e projeções de 3, 6 e 12 meses |
+| Políticas | Catálogo de 15 categorias e avaliação individual |
+| Análise documental | Leitura local de TXT e registro manual de evidências |
+| Lacunas | Identificação de documentos inexistentes |
+| Plano de ação | Sugestões de adequação e revisão |
+| Frameworks | Referências de segurança e proteção de dados |
+| Regras | Pesos, prazos e penalidades configuráveis |
+| Dados locais | Persistência no navegador, exportação JSON e exclusão de dados |
+
+## 📚 Frameworks de referência
+
+| Referência | Aplicação |
+|---|---|
+| ISO/IEC 27001:2022 | Gestão de segurança da informação e controles |
+| NIST CSF 2.0 | Gestão de riscos cibernéticos |
+| CIS Controls v8 | Práticas priorizadas de segurança |
+| LGPD | Privacidade e proteção de dados pessoais |
+
+O mapeamento granular de requisitos ainda está em desenvolvimento. O catálogo é uma referência adaptável, não uma exigência universal dos frameworks.
+
+## 🧮 Metodologia de avaliação
+
+| Critério | Peso padrão |
+|---|---:|
+| Cobertura dos requisitos | 50% |
+| Qualidade documental | 20% |
+| Governança | 30% |
+
+**Nota final = nota base × multiplicador temporal**, limitada ao teto quando houver revisão obrigatória.
+
+- Governança: publicada (100), aprovada (80), versão final (50) e rascunho (20).
+- Revisão padrão: 12 meses para políticas, normas e procedimentos; 24 meses para diretrizes.
+- Decaimento linear de 3 pontos percentuais por mês completo de atraso, com multiplicador mínimo de 50%.
+- Documentos sem data recebem o multiplicador mínimo.
+- Gatilhos de revisão limitam a nota a 60 pontos.
+- Documentos inexistentes valem zero na média geral.
+
+Os parâmetros são ajustáveis. O índice não representa certificação ou comprovação de implementação de controles.
+
+## 🚀 Como utilizar
+
+### Versão web
+
+[Acessar a plataforma](https://geovanniandrade.github.io/gg-policy-intelligence/) diretamente pelo navegador, sem cadastro.
+
+### Versão local
+
+Pré-requisito: Python 3.
+
+```bash
+git clone https://github.com/geovanniandrade/gg-policy-intelligence.git
+cd gg-policy-intelligence
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abra http://localhost:8000. Não há dependências externas de execução.
+Abra [http://localhost:8000](http://localhost:8000). Também é possível baixar o [ZIP do projeto](https://github.com/geovanniandrade/gg-policy-intelligence/archive/refs/heads/main.zip) e executar o servidor na pasta extraída.
 
-## Publicar
-Settings → Pages → Deploy from a branch → main → / (root) → Save.
+Não há dependências externas de execução. O instalador desktop ainda não está disponível.
 
-## Metodologia
-Base = cobertura × 50% + qualidade × 20% + governança × 30%.
-Multiplicador linear: queda de 3 pontos percentuais por mês completo após vencimento, piso de 50%; sem data, piso imediato. Gatilho ativo limita a nota a 60. Inexistentes valem zero. A média inclui todo o catálogo. Os pesos e prazos são ajustáveis.
+## 🔒 Segurança e privacidade
 
-## Privacidade e limitações
-Sem envio de documentos pelo código da aplicação. Avaliações e evidências ficam no localStorage sem criptografia; não use dados sensíveis na demonstração pública. TXT é lido em memória. Não há IA, extração PDF/DOCX, certificação, mapeamento granular validado ou instalador desktop. A avaliação é manual e não prova implementação de controles.
+- Processamento de documentos TXT no navegador, sem envio a serviços de análise.
+- Sem telemetria no código da aplicação.
+- Avaliações armazenadas em localStorage, **sem criptografia**.
+- Não utilize informações sensíveis na demonstração pública ou em computadores compartilhados.
+- A ferramenta ainda não passou por auditoria independente.
 
-## Roadmap
-PDF/DOCX, catálogo granular, React/TypeScript e Tauri/SQLite, instaladores, IA local opcional, histórico e auditoria. A V1.0 usa JavaScript nativo para facilitar execução sem dependências.
+Consulte a [política de segurança](SECURITY.md).
 
-## Testes
-Com Node.js instalado: `node --test score.test.mjs`.
+## 🛠️ Tecnologias
 
-Licença MIT.
+![HTML5](https://img.shields.io/badge/HTML5-2563EB?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-2563EB?style=flat-square&logo=css&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-2563EB?style=flat-square&logo=javascript&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-2563EB?style=flat-square&logo=github&logoColor=white)
+
+```text
+gg-policy-intelligence/
+├── index.html       # Estrutura da interface
+├── style.css        # Identidade visual
+├── app.mjs          # Aplicação e dashboard
+├── score.mjs        # Motor de pontuação
+├── score.test.mjs   # Testes automatizados
+├── SECURITY.md      # Segurança e privacidade
+└── README.md        # Documentação
+```
+
+### Testes
+
+Com Node.js instalado:
+
+```bash
+node --test score.test.mjs
+```
+
+### Publicação
+
+GitHub Settings → Pages → Deploy from a branch → main → / (root).
+
+## 🗺️ Roadmap
+
+- [x] Dashboard e motor de pontuação
+- [x] Inventário, lacunas e plano de ação
+- [x] Avaliação manual e leitura TXT
+- [ ] Extração de PDF e DOCX
+- [ ] Mapeamento granular de requisitos
+- [ ] Aplicativo desktop com Tauri e SQLite
+- [ ] Inteligência artificial local opcional
+- [ ] Histórico e trilha de auditoria
+
+## 🤝 Contribuições e licença
+
+Sugestões e melhorias são bem-vindas através das [Issues](https://github.com/geovanniandrade/gg-policy-intelligence/issues). Não publique documentos reais ou dados sensíveis.
+
+Distribuído sob a [licença MIT](LICENSE).
+
+---
+
+<div align="center">
+
+Desenvolvido por [Geovanni Andrade](https://github.com/geovanniandrade)
+
+**GG Policy Intelligence · Governança com transparência**
+
+</div>
