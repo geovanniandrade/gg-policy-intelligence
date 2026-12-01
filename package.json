@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test score.test.mjs"
+    "test": "node --test score.test.mjs local-ai.test.mjs",
+    "start": "node local-server.mjs"
   },
   "dependencies": {
     "mammoth": "1.13.0",
