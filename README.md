@@ -26,7 +26,7 @@ A plataforma inicia com o ambiente real vazio. Ative **Apresentar dados fictíci
 |---|---|
 | Dashboard executivo | Indicadores, nota geral e projeções de 3, 6 e 12 meses |
 | Políticas | Cadastro de políticas, 15 categorias de referência e avaliação individual |
-| Análise documental | Triagem automática local de TXT pelo GG AI Engine, evidências e revisão humana |
+| Análise documental | Triagem automática local de PDF, DOCX e TXT pelo GG AI Engine, evidências e revisão humana |
 | Lacunas | Identificação de documentos inexistentes |
 | Plano de ação | Sugestões de adequação e revisão |
 | Frameworks | Referências de segurança e proteção de dados |
@@ -71,17 +71,19 @@ Os parâmetros são ajustáveis. O índice não representa certificação ou com
 
 ### Versão local
 
-Pré-requisito: Python 3.
+Pré-requisitos: Node.js 24 e Python 3.
 
 ```bash
 git clone https://github.com/geovanniandrade/gg-policy-intelligence.git
 cd gg-policy-intelligence
-python -m http.server 8000 --bind 127.0.0.1
+npm install --ignore-scripts
+npm run build
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
 Abra [http://localhost:8000](http://localhost:8000). Também é possível baixar o [ZIP do projeto](https://github.com/geovanniandrade/gg-policy-intelligence/archive/refs/heads/main.zip) e executar o servidor na pasta extraída.
 
-Não há dependências externas de execução. O instalador desktop ainda não está disponível.
+As bibliotecas de leitura são empacotadas localmente durante a compilação; não há CDN durante a análise. O instalador desktop ainda não está disponível.
 
 ## Motor de análise
 
@@ -89,7 +91,7 @@ GG AI Engine 0.1.1, incorporado localmente a partir do commit `dbd655854921fe2f2
 
 ## 🔒 Segurança e privacidade
 
-- Processamento de documentos TXT no navegador, sem envio a serviços de análise.
+- Processamento de documentos PDF, DOCX e TXT no navegador, sem envio a serviços de análise.
 - Sem telemetria no código da aplicação.
 - Avaliações armazenadas em localStorage, **sem criptografia**.
 - Não utilize informações sensíveis na demonstração pública ou em computadores compartilhados.
@@ -122,7 +124,7 @@ node --test score.test.mjs
 
 ### Publicação
 
-GitHub Settings → Pages → Deploy from a branch → main → / (root).
+GitHub Settings → Pages → Source → GitHub Actions. Execute o workflow Publicar plataforma.
 
 ## 🗺️ Roadmap
 
@@ -130,7 +132,7 @@ GitHub Settings → Pages → Deploy from a branch → main → / (root).
 - [x] Inventário, lacunas e plano de ação
 - [x] Avaliação manual e leitura TXT
 - [x] Integração experimental do GG AI Engine 0.1.1 (cinco critérios de gestão de acessos)
-- [ ] Extração de PDF e DOCX
+- [x] Extração experimental de PDF e DOCX (sem OCR)
 - [ ] Mapeamento granular de requisitos
 - [ ] Aplicativo desktop com Tauri e SQLite
 - [ ] Inteligência artificial local opcional
